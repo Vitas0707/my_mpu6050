@@ -160,7 +160,7 @@ int MPU6050_DMP_init(void)
     return 0;
 }
 
-int MPU6050_DMP_Get_Date(float *pitch, float *roll, float *yaw)
+int MPU6050_DMP_Get_Data(float *pitch, float *roll, float *yaw, short *accels, short *gyros)
 {
     float q0 = 1.0f, q1 = 0.0f, q2 = 0.0f, q3 = 0.0f;
     short gyro[3];
@@ -176,6 +176,14 @@ int MPU6050_DMP_Get_Date(float *pitch, float *roll, float *yaw)
 
     if(sensors & INV_WXYZ_QUAT)
     {
+
+        gyros[0] = gyro[0];
+        gyros[1] = gyro[1];
+        gyros[2] = gyro[2];
+        accels[0] = accel[0];
+        accels[1] = accel[1];   
+        accels[2] = accel[2];
+
         q0 = quat[0] / Q30;
         q1 = quat[1] / Q30;
         q2 = quat[2] / Q30;

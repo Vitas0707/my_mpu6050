@@ -28,6 +28,7 @@
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
 #include <string.h>
+#include <sys/_intsup.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -102,6 +103,7 @@ int main(void)
   do{
     ret = MPU6050_DMP_init();
   }while(ret);
+  short gyro[3], accel[3];
   float pitch, roll, yaw;
   /* USER CODE END 2 */
 
@@ -109,8 +111,8 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    MPU6050_DMP_Get_Date(&pitch, &roll, &yaw);
-    printf("motion:%f, %f, %f\r\n",roll, pitch, yaw);
+    MPU6050_DMP_Get_Data(&pitch, &roll, &yaw, accel, gyro);
+    printf("motion:%f, %f, %f,%d,%d,%d,%d,%d,%d\r\n",roll, pitch, yaw, accel[0], accel[1], accel[2], gyro[0], gyro[1], gyro[2]);
     HAL_Delay(100);
     /* USER CODE END WHILE */
 
