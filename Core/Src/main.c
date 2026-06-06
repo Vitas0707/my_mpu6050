@@ -100,7 +100,6 @@ int main(void)
   /* USER CODE BEGIN 2 */
   int ret = 0;
   do{
-    printf("MPU6050 DMP init...\r\n");
     ret = MPU6050_DMP_init();
   }while(ret);
   float pitch, roll, yaw;
@@ -111,7 +110,7 @@ int main(void)
   while (1)
   {
     MPU6050_DMP_Get_Date(&pitch, &roll, &yaw);
-    printf("motion:%f, %f, %f\r\n", pitch, roll, yaw);
+    printf("motion:%f, %f, %f\r\n",roll, pitch, yaw);
     HAL_Delay(100);
     /* USER CODE END WHILE */
 
